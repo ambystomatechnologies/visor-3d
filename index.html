@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=4.3">
+  <link rel="stylesheet" href="css/styles.css?v=4.4">
 
   <!-- Favicon e Identidad Visual Oficial -->
   <link rel="icon" type="image/x-icon" href="favicon.ico?v=20260925_01">
@@ -32,73 +32,87 @@
   <div class="app-layout">
     <!-- Barra Superior de Navegación y Herramientas -->
     <header class="app-header glass-panel">
-      <a href="https://ambystomatechnologies.github.io/" class="logo-group" style="text-decoration: none; color: inherit; cursor: pointer;" title="Ambystoma Technologies - Ir al sitio principal" onclick="window.location.href='https://ambystomatechnologies.github.io/';">
+      <a href="https://ambystomatechnologies.com/" class="logo-group" style="text-decoration: none; color: inherit; cursor: pointer;" title="Ambystoma Technologies - Ir al sitio principal" onclick="window.location.href='https://ambystomatechnologies.com/';">
         <div class="logo-icon">
           <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none">
             <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
           </svg>
         </div>
         <div>
-          <h1 class="logo-title">AnatoCut <span class="badge">3D Didáctico</span></h1>
-          <p class="logo-subtitle">Visor anatómico con corte transversal</p>
+          <h1 class="logo-title">AnatoCut <span class="badge" data-i18n="logoBadge">3D Didáctico</span></h1>
+          <p class="logo-subtitle" data-i18n="logoSubtitle">Visor anatómico con corte transversal</p>
         </div>
       </a>
 
       <!-- Espacio Central: Logo de Ambystoma Technologies con enlace oficial -->
-      <a href="https://ambystomatechnologies.github.io/" class="header-center-branding" title="Ambystoma Technologies - Ir al sitio principal" style="cursor: pointer; z-index: 50; position: relative; text-decoration: none;" onclick="window.location.href='https://ambystomatechnologies.github.io/';">
+      <a href="https://ambystomatechnologies.com/" class="header-center-branding" title="Ambystoma Technologies - Ir al sitio principal" style="cursor: pointer; z-index: 50; position: relative; text-decoration: none;" onclick="window.location.href='https://ambystomatechnologies.com/';">
         <img src="logo.png" alt="Ambystoma Technologies" class="header-brand-logo" style="cursor: pointer; pointer-events: auto;">
       </a>
 
       <div class="header-actions">
+        <!-- Botón de Donar / Apoyar Open Source (Idéntico a Portal Ambystoma) -->
+        <button type="button" class="btn-donate-header" id="btn-open-donate" onclick="openDonateModal()" title="Donar / Support Open Source" aria-label="Donar">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#ffffff" stroke="#ffffff" stroke-width="1.2">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <span data-i18n="btnDonate">Donar</span>
+        </button>
+
+        <!-- Selector de Idiomas SPA / ENG (Idéntico a Portal Ambystoma) -->
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn active" id="btn-lang-es" onclick="setLanguage('es', true)" title="Español" aria-label="Español">SPA</button>
+          <button type="button" class="lang-btn" id="btn-lang-en" onclick="setLanguage('en', true)" title="English" aria-label="English">ENG</button>
+        </div>
+
         <!-- Botón de Mesa Giratoria en la barra superior (a la izquierda de Cargar Modelo 3D) -->
-        <button id="btn-turntable" class="btn btn-secondary active" title="Rotar la muestra 360° continuamente (haz clic en la pantalla o vuelve a presionar para detener)">
+        <button id="btn-turntable" class="btn btn-secondary active" title="Rotar la muestra 360° continuamente (haz clic en la pantalla o vuelve a presionar para detener)" data-i18n-title="btnTurntableTitle">
           <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
             <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
           </svg>
-          <span>Mesa giratoria</span>
+          <span data-i18n="btnTurntable">Mesa giratoria</span>
         </button>
 
         <!-- Botón de subir archivo -->
-        <label for="file-input" class="btn btn-primary" title="Subir archivo 3D con o sin texturas">
+        <label for="file-input" class="btn btn-primary" title="Subir archivo 3D con o sin texturas" data-i18n-title="btnLoadModelTitle">
           <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
             <polyline points="17 8 12 3 7 8"></polyline>
             <line x1="12" y1="3" x2="12" y2="15"></line>
           </svg>
-          <span>Cargar Modelo 3D</span>
+          <span data-i18n="btnLoadModel">Cargar Modelo 3D</span>
         </label>
         <input type="file" id="file-input" multiple accept=".gltf,.glb,.obj,.mtl,.stl,.ply,.jpg,.jpeg,.png,.webp,.bmp" style="display: none;">
 
         <!-- Botón de Modelos de Muestra -->
-        <button id="btn-sample-model" class="btn btn-secondary" title="Abrir galería de modelos de muestra anatómicos">
+        <button id="btn-sample-model" class="btn btn-secondary" title="Abrir galería de modelos de muestra anatómicos" data-i18n-title="btnSamplesTitle">
           <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
             <rect x="3" y="3" width="7" height="7"></rect>
             <rect x="14" y="3" width="7" height="7"></rect>
             <rect x="14" y="14" width="7" height="7"></rect>
             <rect x="3" y="14" width="7" height="7"></rect>
           </svg>
-          <span>Modelos de muestra</span>
+          <span data-i18n="btnSamples">Modelos de muestra</span>
         </button>
 
         <!-- Botones de Utilidad -->
-        <button id="btn-reset-view" class="btn-icon" title="Centrar cámara (Espacio)">
+        <button id="btn-reset-view" class="btn-icon" title="Centrar cámara (Espacio)" data-i18n-title="btnResetViewTitle">
           <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
             <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
             <path d="M3 3v5h5"></path>
           </svg>
         </button>
-        <button id="btn-screenshot" class="btn-icon" title="Capturar imagen en alta resolución">
+        <button id="btn-screenshot" class="btn-icon" title="Capturar imagen en alta resolución" data-i18n-title="btnScreenshotTitle">
           <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
             <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
             <circle cx="12" cy="13" r="4"></circle>
           </svg>
         </button>
-        <button id="btn-fullscreen" class="btn-icon" title="Pantalla completa (F)">
+        <button id="btn-fullscreen" class="btn-icon" title="Pantalla completa (F)" data-i18n-title="btnFullscreenTitle">
           <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
             <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
           </svg>
         </button>
-        <button id="btn-help" class="btn-icon" title="Instrucciones didácticas">
+        <button id="btn-help" class="btn-icon" title="Instrucciones didácticas" data-i18n-title="btnHelpTitle">
           <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
             <circle cx="12" cy="12" r="10"></circle>
             <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
@@ -115,10 +129,10 @@
         <div class="panel-header">
           <div class="panel-title-wrap">
             <div class="tool-dot"></div>
-            <h2 class="panel-title">Herramienta de Sección y Corte</h2>
+            <h2 class="panel-title" data-i18n="panelTitle">Herramienta de Sección y Corte</h2>
           </div>
           <div class="panel-header-actions">
-            <label class="toggle-switch" title="Activar / Desactivar plano de corte">
+            <label class="toggle-switch" title="Activar / Desactivar plano de corte" data-i18n-title="toggleSlicerTitle">
               <input type="checkbox" id="toggle-slicer">
               <span class="slider round"></span>
             </label>
@@ -135,7 +149,7 @@
                   <circle cx="12" cy="12" r="9"></circle>
                   <line x1="3" y1="12" x2="21" y2="12"></line>
                 </svg>
-                <span>Herramientas de Corte</span>
+                <span data-i18n="groupSlicerTitle">Herramientas de Corte</span>
               </div>
               <svg class="accordion-chevron" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
                 <polyline points="6 9 12 15 18 9"></polyline>
@@ -145,23 +159,23 @@
             <div class="accordion-content" id="content-group-slicer">
               <!-- Selector de Planos Anatómicos -->
               <div class="control-section">
-                <label class="section-label">Plano Anatómico</label>
+                <label class="section-label" data-i18n="lblPlane">Plano Anatómico</label>
                 <div class="plane-buttons">
-                  <button class="btn-plane active" data-plane="axial" title="Corte horizontal (Superior/Inferior)">
+                  <button class="btn-plane active" data-plane="axial" title="Corte horizontal (Superior/Inferior)" data-i18n-title="planeAxialTitle">
                     <span class="plane-badge">Y</span>
-                    <span>Axial</span>
+                    <span data-i18n="planeAxial">Axial</span>
                   </button>
-                  <button class="btn-plane" data-plane="sagital" title="Corte longitudinal sagital (Izquierda/Derecha)">
+                  <button class="btn-plane" data-plane="sagital" title="Corte longitudinal sagital (Izquierda/Derecha)" data-i18n-title="planeSagitalTitle">
                     <span class="plane-badge">X</span>
-                    <span>Sagital</span>
+                    <span data-i18n="planeSagital">Sagital</span>
                   </button>
-                  <button class="btn-plane" data-plane="coronal" title="Corte longitudinal coronal (Anterior/Posterior)">
+                  <button class="btn-plane" data-plane="coronal" title="Corte longitudinal coronal (Anterior/Posterior)" data-i18n-title="planeCoronalTitle">
                     <span class="plane-badge">Z</span>
-                    <span>Coronal</span>
+                    <span data-i18n="planeCoronal">Coronal</span>
                   </button>
-                  <button class="btn-plane" data-plane="custom" title="Inclinación angular personalizada">
+                  <button class="btn-plane" data-plane="custom" title="Inclinación angular personalizada" data-i18n-title="planeCustomTitle">
                     <span class="plane-badge">★</span>
-                    <span>Libre</span>
+                    <span data-i18n="planeCustom">Libre</span>
                   </button>
                 </div>
               </div>
@@ -169,13 +183,13 @@
               <!-- Ángulo Personalizado (se muestra solo en modo Libre) -->
               <div id="custom-angle-section" class="control-section hidden">
                 <div class="slider-header">
-                  <label for="slice-angle-x" class="section-label">Inclinación X (°)</label>
+                  <label for="slice-angle-x" class="section-label" data-i18n="lblAngleX">Inclinación X (°)</label>
                   <span id="slice-angle-x-val" class="mono-badge">0°</span>
                 </div>
                 <input type="range" id="slice-angle-x" min="-90" max="90" value="0" step="1">
 
                 <div class="slider-header" style="margin-top: 8px;">
-                  <label for="slice-angle-z" class="section-label">Inclinación Z (°)</label>
+                  <label for="slice-angle-z" class="section-label" data-i18n="lblAngleZ">Inclinación Z (°)</label>
                   <span id="slice-angle-z-val" class="mono-badge">0°</span>
                 </div>
                 <input type="range" id="slice-angle-z" min="-90" max="90" value="0" step="1">
@@ -184,19 +198,19 @@
               <!-- Slider de Desplazamiento del Corte (Scrubbing / Tomografía) -->
               <div class="control-section">
                 <div class="slider-header">
-                  <label for="slice-position" class="section-label">Posición del Corte</label>
+                  <label for="slice-position" class="section-label" data-i18n="lblSlicePos">Posición del Corte</label>
                   <span id="slice-pos-val" class="mono-badge">50%</span>
                 </div>
                 <div class="slider-container">
                   <input type="range" id="slice-position" min="0" max="100" value="50" step="0.2">
                   <div class="range-ticks">
-                    <span>Inicio</span>
-                    <span>Medio</span>
-                    <span>Fin</span>
+                    <span data-i18n="tickStart">Inicio</span>
+                    <span data-i18n="tickMid">Medio</span>
+                    <span data-i18n="tickEnd">Fin</span>
                   </div>
                 </div>
                 <div class="slice-quick-nav">
-                  <button id="btn-step-prev" class="btn-micro" title="Retroceder corte un paso">◀ Anterior</button>
+                  <button id="btn-step-prev" class="btn-micro" title="Retroceder corte un paso" data-i18n="btnStepPrev">◀ Anterior</button>
                   <button id="btn-invert-slice" class="btn-micro primary" title="Invertir cara visible del corte">
                     <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none">
                       <polyline points="17 1 21 5 17 9"></polyline>
@@ -204,9 +218,9 @@
                       <polyline points="7 23 3 19 7 15"></polyline>
                       <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
                     </svg>
-                    Invertir Vista
+                    <span data-i18n="btnInvertSlice">Invertir Vista</span>
                   </button>
-                  <button id="btn-step-next" class="btn-micro" title="Avanzar corte un paso">Siguiente ▶</button>
+                  <button id="btn-step-next" class="btn-micro" title="Avanzar corte un paso" data-i18n="btnStepNext">Siguiente ▶</button>
                 </div>
               </div>
 
@@ -215,17 +229,17 @@
                 <label class="checkbox-option">
                   <input type="checkbox" id="toggle-helper-plane" checked>
                   <span class="custom-check"></span>
-                  <span>Mostrar lámina guía de corte</span>
+                  <span data-i18n="lblShowHelper">Mostrar lámina guía de corte</span>
                 </label>
 
                 <div class="slider-header" style="margin-top: 8px;">
-                  <label for="helper-opacity" class="section-label" style="font-size: 0.72rem;">Transparencia de la lámina</label>
+                  <label for="helper-opacity" class="section-label" style="font-size: 0.72rem;" data-i18n="lblHelperOpacity">Transparencia de la lámina</label>
                   <span id="helper-opacity-val" class="mono-badge">8%</span>
                 </div>
                 <div class="slider-container">
                   <input type="range" id="helper-opacity" min="0" max="40" value="8" step="1" title="Ajusta la opacidad del disco de corte (0% = completamente transparente / solo aro exterior)">
                   <div class="range-ticks">
-                    <span>0% (Cristal puro)</span>
+                    <span data-i18n="tickCrystal">0% (Cristal puro)</span>
                     <span>20%</span>
                     <span>40%</span>
                   </div>
@@ -237,7 +251,7 @@
                 <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
                   <polygon points="5 3 19 12 5 21 5 3"></polygon>
                 </svg>
-                <span>Reproducir Escaneo Continuo</span>
+                <span data-i18n="btnPlayScan">Reproducir Escaneo Continuo</span>
               </button>
             </div>
           </div>
@@ -249,7 +263,7 @@
                 <svg class="accordion-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
                   <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
                 </svg>
-                <span>Herramientas de Giro</span>
+                <span data-i18n="groupRotationTitle">Herramientas de Giro</span>
               </div>
               <svg class="accordion-chevron" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
                 <polyline points="6 9 12 15 18 9"></polyline>
@@ -258,7 +272,7 @@
 
             <div class="accordion-content" id="content-group-rotation">
               <div class="section-title-row">
-                <label class="section-label">Orientación del Modelo</label>
+                <label class="section-label" data-i18n="lblModelOrientation">Orientación del Modelo</label>
                 <button id="btn-reset-model-rot" class="btn-micro" title="Restablecer rotación de la pieza a 0°">
                   <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2" fill="none">
                     <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
@@ -272,7 +286,7 @@
               <div class="control-section" style="padding: 0; background: none; border: none;">
                 <div class="slider-header">
                   <label for="model-rot-x" class="section-sublabel">
-                    <span class="axis-tag axis-x">Eje X</span> Inclinación Vertical
+                    <span class="axis-tag axis-x" data-i18n="axisXTag">Eje X</span> <span data-i18n="lblAxisX">Inclinación Vertical</span>
                   </label>
                   <span id="model-rot-x-val" class="mono-badge">0°</span>
                 </div>
@@ -298,7 +312,7 @@
               <div class="control-section" style="padding: 0; background: none; border: none;">
                 <div class="slider-header">
                   <label for="model-rot-z" class="section-sublabel">
-                    <span class="axis-tag axis-z">Eje Z</span> Rotación Frontal (Roll)
+                    <span class="axis-tag axis-z" data-i18n="axisZTag">Eje Z</span> <span data-i18n="lblAxisZ">Rotación Frontal (Roll)</span>
                   </label>
                   <span id="model-rot-z-val" class="mono-badge">0°</span>
                 </div>
@@ -334,19 +348,19 @@
         <!-- Barra Inferior FIJA: Ajustes de Renderizado e Información -->
         <footer class="app-footer">
           <div class="footer-group">
-            <span class="footer-label">Modo Visual:</span>
+            <span class="footer-label" data-i18n="lblVisualMode">Modo Visual:</span>
             <div class="btn-group-pill">
-              <button class="btn-pill active" data-mode="realistic" title="Material con texturas PBR completas">Realista</button>
-              <button class="btn-pill" data-mode="clay" title="Modo yeso/escultura neutra">Yeso</button>
-              <button class="btn-pill" data-mode="xray" title="Modo Rayos X didáctico">Rayos X</button>
-              <button class="btn-pill" data-mode="wireframe" title="Ver estructura de polígonos/malla">Malla</button>
+              <button class="btn-pill active" data-mode="realistic" title="Material con texturas PBR completas" data-i18n="modeRealistic">Realista</button>
+              <button class="btn-pill" data-mode="clay" title="Modo yeso/escultura neutra" data-i18n="modeClay">Yeso</button>
+              <button class="btn-pill" data-mode="xray" title="Modo Rayos X didáctico" data-i18n="modeXray">Rayos X</button>
+              <button class="btn-pill" data-mode="wireframe" title="Ver estructura de polígonos/malla" data-i18n="modeWireframe">Malla</button>
             </div>
           </div>
 
           <div class="footer-divider"></div>
 
           <div class="footer-group">
-            <span class="footer-label">Luz:</span>
+            <span class="footer-label" data-i18n="lblLight">Luz:</span>
             <input type="range" id="light-intensity" min="0.2" max="3" value="1.2" step="0.1" title="Intensidad de iluminación">
           </div>
 
@@ -354,7 +368,7 @@
 
           <div class="footer-group model-info-group">
             <span id="info-model-name" class="info-tag">Modelo: Vértebra de Ave</span>
-            <span id="info-poly-count" class="info-tag">Polígonos: Calculando...</span>
+            <span id="info-poly-count" class="info-tag" data-i18n="infoPolyCalc">Polígonos: Calculando...</span>
             <span id="info-fps" class="info-tag fps">60 FPS</span>
           </div>
         </footer>
@@ -366,7 +380,7 @@
           <circle cx="12" cy="12" r="9"></circle>
           <line x1="3" y1="12" x2="21" y2="12"></line>
         </svg>
-        <span>Herramientas</span>
+        <span data-i18n="btnMobileTools">Herramientas</span>
       </button>
 
       <!-- Fondo oscuro semitransparente al desplegar controles en celular -->
@@ -388,8 +402,8 @@
             </svg>
           </div>
           <div>
-            <h3>Modelos Anatómicos de Muestra</h3>
-            <p class="modal-subtitle">Selecciona una pieza ósea para cargarla en el visor 3D didáctico</p>
+            <h3 data-i18n="samplesModalTitle">Modelos Anatómicos de Muestra</h3>
+            <p class="modal-subtitle" data-i18n="samplesModalSub">Selecciona una pieza ósea para cargarla en el visor 3D didáctico</p>
           </div>
         </div>
         <button id="btn-close-sample-models" class="btn-icon">✕</button>
@@ -398,10 +412,10 @@
       <div class="modal-body">
         <!-- Filtro rápido por Categorías Biológicas -->
         <div class="sample-categories-filter">
-          <button class="btn-filter active" data-category="all">Todos (8)</button>
-          <button class="btn-filter" data-category="Aves">🦅 Aves (2)</button>
-          <button class="btn-filter" data-category="Mamíferos">🐺 Mamíferos (4)</button>
-          <button class="btn-filter" data-category="Peces">🐟 Peces (2)</button>
+          <button class="btn-filter active" data-category="all" data-i18n="filterAll">Todos (8)</button>
+          <button class="btn-filter" data-category="Aves" data-i18n="filterBirds">🦅 Aves (2)</button>
+          <button class="btn-filter" data-category="Mamíferos" data-i18n="filterMammals">🐺 Mamíferos (4)</button>
+          <button class="btn-filter" data-category="Peces" data-i18n="filterFish">🐟 Peces (2)</button>
         </div>
 
         <div id="sample-models-grid" class="sample-models-grid">
@@ -410,8 +424,8 @@
       </div>
 
       <div class="modal-footer">
-        <span class="modal-footer-hint">💡 También puedes subir tus propios modelos y texturas con el botón "Cargar Modelo 3D"</span>
-        <button id="btn-dismiss-sample-models" class="btn btn-secondary">Cerrar</button>
+        <span class="modal-footer-hint" data-i18n="samplesFooterHint">💡 También puedes subir tus propios modelos y texturas con el botón "Cargar Modelo 3D"</span>
+        <button id="btn-dismiss-sample-models" class="btn btn-secondary" data-i18n="btnClose">Cerrar</button>
       </div>
     </div>
   </div>
@@ -420,19 +434,19 @@
   <div id="help-modal" class="modal-overlay hidden">
     <div class="modal-card glass-panel">
       <div class="modal-header">
-        <h3>Guía para Docentes y Estudiantes</h3>
+        <h3 data-i18n="helpModalTitle">Guía para Docentes y Estudiantes</h3>
         <button id="btn-close-help" class="btn-icon">✕</button>
       </div>
       <div class="modal-body">
         <!-- Información de Desarrollador y Contacto Oficial (Primero que todo) -->
         <div class="company-author-card">
           <div class="company-author-top">
-            <a href="https://ambystomatechnologies.github.io/" title="Ambystoma Technologies - Ir al sitio principal" onclick="window.location.href='https://ambystomatechnologies.github.io/';" style="cursor: pointer; display: inline-block;">
+            <a href="https://ambystomatechnologies.com/" title="Ambystoma Technologies - Ir al sitio principal" onclick="window.location.href='https://ambystomatechnologies.com/';" style="cursor: pointer; display: inline-block;">
               <img src="logo.png?v=3.1" alt="Ambystoma Technologies" class="company-author-logo" style="cursor: pointer;">
             </a>
             <div class="company-author-text">
-              <span class="company-badge">Desarrollo Oficial</span>
-              <h4 class="company-title">Este visor fue desarrollado por Ambystoma Technologies</h4>
+              <span class="company-badge" data-i18n="companyBadge">Desarrollo Oficial</span>
+              <h4 class="company-title" data-i18n="companyTitle">Este visor fue desarrollado por Ambystoma Technologies</h4>
               <p class="company-subtext">Science and Technology Applications</p>
             </div>
           </div>
@@ -443,44 +457,219 @@
                 <polyline points="22,6 12,13 2,6"></polyline>
               </svg>
               <div class="contact-text-wrap">
-                <span class="contact-box-label">Email de contacto:</span>
-                <a href="mailto:ambystomatechnologies@gmail.com" class="contact-email-link">ambystomatechnologies@gmail.com</a>
+                <span class="contact-box-label" data-i18n="contactEmailLabel">Email de contacto:</span>
+                <a href="mailto:contact@ambystomatechnologies.com" class="contact-email-link">contact@ambystomatechnologies.com</a>
               </div>
             </div>
-            <a href="mailto:ambystomatechnologies@gmail.com" class="btn btn-secondary btn-sm" title="Escribir correo a Ambystoma Technologies">
+            <a href="mailto:contact@ambystomatechnologies.com" class="btn btn-secondary btn-sm" title="Escribir correo a Ambystoma Technologies" data-i18n="btnContactEmail">
               Contactar por Email
             </a>
           </div>
         </div>
 
-        <h4>🦴 ¿Cómo cargar tus modelos 3D y texturas?</h4>
-        <p>Puedes arrastrar cualquier archivo directamente a la ventana, o hacer clic en <strong>"Cargar Modelo 3D"</strong>:</p>
+        <h4 data-i18n="helpSec1Title">🦴 ¿Cómo cargar tus modelos 3D y texturas?</h4>
+        <p data-i18n="helpSec1Intro">Puedes arrastrar cualquier archivo directamente a la ventana, o hacer clic en <strong>"Cargar Modelo 3D"</strong>:</p>
         <ul class="help-list">
-          <li><strong>Formato GLB / GLTF:</strong> Es el más recomendado. Contiene el hueso y sus texturas empaquetados en un solo archivo.</li>
-          <li><strong>Formato OBJ + MTL + Texturas:</strong> Arrastra <em>todos los archivos juntos</em> (el archivo <code>.obj</code>, el <code>.mtl</code> y las imágenes de textura <code>.jpg</code> o <code>.png</code>). El visor vinculará automáticamente las texturas en la memoria de tu navegador.</li>
-          <li><strong>Formato STL / PLY:</strong> Muy habituales en tomografías médicas (TAC/CT) y resonancias.</li>
+          <li data-i18n="helpSec1Li1"><strong>Formato GLB / GLTF:</strong> Es el más recomendado. Contiene el hueso y sus texturas empaquetados en un solo archivo.</li>
+          <li data-i18n="helpSec1Li2"><strong>Formato OBJ + MTL + Texturas:</strong> Arrastra <em>todos los archivos juntos</em> (el archivo <code>.obj</code>, el <code>.mtl</code> y las imágenes de textura <code>.jpg</code> o <code>.png</code>). El visor vinculará automáticamente las texturas en la memoria de tu navegador.</li>
+          <li data-i18n="helpSec1Li3"><strong>Formato STL / PLY:</strong> Muy habituales en tomografías médicas (TAC/CT) y resonancias.</li>
         </ul>
 
-        <h4>🔪 Herramienta de Sección y Corte Transversal</h4>
-        <p>Esta herramienta es <strong>100% didáctica</strong>: no corta ni destruye tu archivo original.</p>
+        <h4 data-i18n="helpSec2Title">🔪 Herramienta de Sección y Corte Transversal</h4>
+        <p data-i18n="helpSec2Intro">Esta herramienta es <strong>100% didáctica</strong>: no corta ni destruye tu archivo original.</p>
         <ul class="help-list">
-          <li><strong>Planos Anatómicos:</strong> Selecciona <em>Axial</em> (horizontal), <em>Sagital</em> (vertical medio) o <em>Coronal</em> (frontal).</li>
-          <li><strong>Desplazamiento:</strong> Mueve el control deslizante para pasar de un extremo del hueso al otro y examinar las estructuras internas.</li>
-          <li><strong>Tapa Sólida:</strong> La sección se rellena automáticamente con color medular para evitar el efecto de cáscara vacía.</li>
-          <li><strong>Invertir:</strong> Haz clic en <em>"Invertir Vista"</em> para alternar entre ver la mitad anterior o la mitad posterior.</li>
+          <li data-i18n="helpSec2Li1"><strong>Planos Anatómicos:</strong> Selecciona <em>Axial</em> (horizontal), <em>Sagital</em> (vertical medio) o <em>Coronal</em> (frontal).</li>
+          <li data-i18n="helpSec2Li2"><strong>Desplazamiento:</strong> Mueve el control deslizante para pasar de un extremo del hueso al otro y examinar las estructuras internas.</li>
+          <li data-i18n="helpSec2Li3"><strong>Tapa Sólida:</strong> La sección se rellena automáticamente con color medular para evitar el efecto de cáscara vacía.</li>
+          <li data-i18n="helpSec2Li4"><strong>Invertir:</strong> Haz clic en <em>"Invertir Vista"</em> para alternar entre ver la mitad anterior o la mitad posterior.</li>
         </ul>
 
-        <h4>🖱️ Controles de Cámara</h4>
+        <h4 data-i18n="helpSec3Title">🖱️ Controles de Cámara</h4>
         <ul class="help-list">
-          <li><strong>Rotar:</strong> Clic izquierdo + arrastrar (o 1 dedo en pantallas táctiles).</li>
-          <li><strong>Mover/Desplazar (Pan):</strong> Clic central (rueda del scroll) o Clic derecho + arrastrar.</li>
-          <li><strong>Zoom:</strong> Rueda del ratón o pellizcar en pantalla táctil.</li>
-          <li><strong>Mesa Giratoria:</strong> Botón en el panel izquierdo para rotar 360° automáticamente (el zoom con la rueda no la detiene).</li>
-          <li><strong>Centrar:</strong> Pulsa la tecla <kbd>Espacio</kbd> o el botón de centrar.</li>
+          <li data-i18n="helpSec3Li1"><strong>Rotar:</strong> Clic izquierdo + arrastrar (o 1 dedo en pantallas táctiles).</li>
+          <li data-i18n="helpSec3Li2"><strong>Mover/Desplazar (Pan):</strong> Clic central (rueda del scroll) o Clic derecho + arrastrar.</li>
+          <li data-i18n="helpSec3Li3"><strong>Zoom:</strong> Rueda del ratón o pellizcar en pantalla táctil.</li>
+          <li data-i18n="helpSec3Li4"><strong>Mesa Giratoria:</strong> Botón en el panel izquierdo para rotar 360° automáticamente (el zoom con la rueda no la detiene).</li>
+          <li data-i18n="helpSec3Li5"><strong>Centrar:</strong> Pulsa la tecla <kbd>Espacio</kbd> o el botón de centrar.</li>
         </ul>
       </div>
       <div class="modal-footer">
-        <button id="btn-dismiss-help" class="btn btn-primary">¡Entendido, empezar!</button>
+        <button id="btn-dismiss-help" class="btn btn-primary" data-i18n="btnDismissHelp">¡Entendido, empezar!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Donaciones y Apoyo Open Source (Idéntico a Portal Ambystoma) -->
+  <div id="donate-modal" class="donate-modal-overlay" style="display: none;" onclick="closeDonateModalOnBackdrop(event)">
+    <div class="donate-modal-card">
+      <div class="modal-header">
+        <div class="modal-header-info">
+          <div class="modal-app-logo donate-logo-badge">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#ffffff" stroke="#ffffff" stroke-width="1">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+          <div>
+            <span class="badge-license free-app" style="margin-bottom: 0.25rem; display: inline-block;" data-i18n="donateModalBadge">COMUNIDAD Y OPEN SOURCE</span>
+            <h3 class="modal-title" data-i18n="donateModalTitle">Apoyar a Ambystoma Technologies</h3>
+            <p class="modal-subtitle" data-i18n="donateModalSubtitle">Impulsando la ciencia abierta, herramientas gratuitas y tecnología de vanguardia</p>
+          </div>
+        </div>
+        <button type="button" class="btn-close-modal" onclick="closeDonateModal()" aria-label="Close modal">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="donate-intro-box">
+          <p data-i18n="donateModalIntro">
+            En <strong>Ambystoma Technologies</strong>, además de desarrollar soluciones tecnológicas y científicas a medida, creemos firmemente en democratizar el acceso al conocimiento y la computación. Por ello, dedicamos gran parte de nuestro esfuerzo a crear y mantener <strong>herramientas 100% gratuitas y de código abierto (Open Source)</strong> para estudiantes, investigadores y laboratorios de todo el mundo.<br><br>
+            Las donaciones nos permiten costear servidores, acelerar nuevas utilidades públicas y mantener vivas y actualizadas las herramientas disponibles. ¡Tu aporte voluntario hace una gran diferencia en la comunidad!
+          </p>
+        </div>
+
+        <div class="donate-grid">
+          <div class="donate-card donate-card-paypal">
+            <div class="donate-card-header">
+              <div class="donate-card-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944 3.72a.79.79 0 0 1 .78-.667h6.638c3.27 0 5.688 1.48 5.474 4.885-.187 2.977-2.023 5.097-4.887 5.097H9.722l-1.09 5.86a.642.642 0 0 1-.633.542h-.923v1.899zM19.86 7.64c-.314-1.99-1.92-3.14-4.52-3.14H8.7a.79.79 0 0 0-.78.667L4.814 20.597a.641.641 0 0 0 .633.74h4.606a.641.641 0 0 0 .633-.542l1.09-5.86h3.227c2.864 0 4.7-2.12 4.887-5.097.04-.64.01-1.25-.03-1.8z"/>
+                </svg>
+              </div>
+              <div>
+                <span class="donate-card-region" data-i18n="donateGlobalRegion">De cualquier parte del mundo</span>
+                <h4 class="donate-card-title" data-i18n="donateGlobalTitle">PayPal Internacional</h4>
+              </div>
+            </div>
+
+            <div class="donate-info-box">
+              <span class="donate-info-label" data-i18n="donateGlobalLabel">Cuenta / Correo de PayPal:</span>
+              <span class="donate-info-val">antoniovangritte@gmail.com</span>
+            </div>
+
+            <div class="donate-actions">
+              <button type="button" class="btn-donate-action" onclick="copyToClipboard('antoniovangritte@gmail.com', this, '¡Copiado! ✓', 'Copiar Correo')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span data-i18n="donateCopyEmail">Copiar Correo</span>
+              </button>
+              <a href="https://www.paypal.com/signin" target="_blank" rel="noopener noreferrer" class="btn-donate-action btn-donate-primary-link" data-i18n="donateOpenPaypal">
+                Ir a PayPal ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="donate-card donate-card-mp">
+            <div class="donate-card-header">
+              <div class="donate-card-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                  <line x1="2" y1="10" x2="22" y2="10"></line>
+                </svg>
+              </div>
+              <div>
+                <span class="donate-card-region" data-i18n="donateArgRegion">Desde Argentina</span>
+                <h4 class="donate-card-title" data-i18n="donateArgTitle">Mercado Pago</h4>
+              </div>
+            </div>
+
+            <div class="donate-info-box">
+              <span class="donate-info-label" data-i18n="donateArgSubLabel">Aporte mensual automático:</span>
+              <p style="font-size: 0.85rem; color: #e2e8f0; line-height: 1.5; margin: 0.15rem 0 0;" data-i18n="donateArgSubDesc">
+                Apoya mes a mes de forma automática el desarrollo de herramientas científicas gratuitas y Open Source de Ambystoma Technologies. Puedes pausar o cancelar cuando quieras.
+              </p>
+            </div>
+
+            <div class="donate-actions">
+              <a href="https://mpago.la/1J3RHkJ" target="_blank" rel="noopener noreferrer" class="btn-donate-action btn-donate-mp-link">
+                <span data-i18n="donateMpBtn">💙 Aportar mensualmente con Mercado Pago ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="donate-card donate-card-crypto">
+            <div class="donate-card-header">
+              <div style="display: flex; align-items: center; gap: 0.85rem;">
+                <div class="donate-card-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M9 8h4.5a2 2 0 0 1 0 4H9m0 0h5a2.5 2.5 0 0 1 0 5H9m0-9v10m3-12v2m0 8v2m-3-12v2m0 8v2"></path>
+                  </svg>
+                </div>
+                <div>
+                  <span class="donate-card-region" data-i18n="donateCryptoRegion">Descentralizado / Web3</span>
+                  <h4 class="donate-card-title" data-i18n="donateCryptoTitle">Criptomonedas</h4>
+                </div>
+              </div>
+              <div class="donate-crypto-tabs">
+                <button type="button" class="donate-crypto-tab-btn active" data-crypto="btc" onclick="switchCryptoTab('btc')">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1.41 14.09c-.3.07-.63.11-.97.11v1.3h-1.08v-1.28c-.28 0-.57-.02-.85-.05v1.33H9.43v-1.36c-.22-.03-.43-.07-.62-.12l-1.39.55-.42-1.04.88-.35c.16-.06.27-.22.25-.39L7.3 11.2c-.01-.08-.06-.15-.13-.18L6.2 10.6l.42-1.05 1.34.54c.2-.07.41-.13.64-.17V8.65h1.08v1.23c.27.02.53.05.79.09V8.65h1.08v1.34c1.66.19 2.76.99 2.65 2.45-.07.96-.64 1.58-1.49 1.87.98.37 1.45 1.15 1.3 2.28-.18 1.44-1.39 2.06-2.65 2.15v1.35zm-.33-4.73c.73 0 1.25-.26 1.3-1.02.06-.77-.45-1.05-1.22-1.08l-.83-.03-.26 2.13h1.01zm.26 3.19c.89 0 1.48-.3 1.54-1.18.06-.9-.55-1.22-1.46-1.24l-1.15-.04-.32 2.46h1.39z"/>
+                  </svg>
+                  <span data-i18n="donateCryptoTabBtc">Bitcoin (BTC)</span>
+                </button>
+                <button type="button" class="donate-crypto-tab-btn" data-crypto="eth" onclick="switchCryptoTab('eth')">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M11.944 17.97L4.5 13.658 11.944 24l7.444-10.342-7.444 4.312zm.056-17.97L4.556 12.37l7.444 4.398 7.444-4.398L12 0zm0 14.81L6.208 11.39 12 2.873l5.792 8.517L12 14.81z"/>
+                  </svg>
+                  <span data-i18n="donateCryptoTabEth">Ethereum (ETH)</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="donate-crypto-panel active" data-crypto-panel="btc">
+              <div class="donate-info-box" style="cursor: pointer;" onclick="copyToClipboard('bc1qrng39d9zcc2wyh32rts324jq62qrgp3l4kygxl', document.getElementById('btn-copy-btc'), '¡Dirección copiada! ✓', 'Copiar Dirección BTC')" title="Clic para copiar dirección">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <span class="donate-info-label" data-i18n="donateCryptoBtcLabel">Dirección BTC (Native SegWit · BIP-84):</span>
+                  <span style="font-size: 0.72rem; color: #f7931a; font-weight: 700; letter-spacing: 0.05em;">BIP-84</span>
+                </div>
+                <span class="donate-info-val donate-crypto-address">bc1qrng39d9zcc2wyh32rts324jq62qrgp3l4kygxl</span>
+              </div>
+
+              <div class="donate-actions">
+                <button type="button" class="btn-donate-action btn-donate-crypto-btc" id="btn-copy-btc" onclick="copyToClipboard('bc1qrng39d9zcc2wyh32rts324jq62qrgp3l4kygxl', this, '¡Dirección copiada! ✓', 'Copiar Dirección BTC')">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span data-i18n="donateCopyBtc">Copiar Dirección BTC</span>
+                </button>
+              </div>
+
+              <div class="donate-crypto-warning">
+                <span data-i18n="donateCryptoBtcWarn"><strong>AVISO DE SEGURIDAD:</strong> Envía únicamente Bitcoin (BTC) a esta dirección (formato Native SegWit BIP-84). Enviar otros activos resultará en la pérdida definitiva de tus fondos.</span>
+              </div>
+            </div>
+
+            <div class="donate-crypto-panel" data-crypto-panel="eth">
+              <div class="donate-info-box" style="cursor: pointer;" onclick="copyToClipboard('0x201b9A96A7Bd5EE68312655C2d0b56D8CeFED36e', document.getElementById('btn-copy-eth'), '¡Dirección copiada! ✓', 'Copiar Dirección ETH')" title="Clic para copiar dirección">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <span class="donate-info-label" data-i18n="donateCryptoEthLabel">Dirección ETH (Red Ethereum · ERC-20):</span>
+                  <span style="font-size: 0.72rem; color: #a5b4fc; font-weight: 700; letter-spacing: 0.05em;">ERC-20</span>
+                </div>
+                <span class="donate-info-val donate-crypto-address">0x201b9A96A7Bd5EE68312655C2d0b56D8CeFED36e</span>
+              </div>
+
+              <div class="donate-actions">
+                <button type="button" class="btn-donate-action btn-donate-crypto-eth" id="btn-copy-eth" onclick="copyToClipboard('0x201b9A96A7Bd5EE68312655C2d0b56D8CeFED36e', this, '¡Dirección copiada! ✓', 'Copiar Dirección ETH')">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span data-i18n="donateCopyEth">Copiar Dirección ETH</span>
+                </button>
+              </div>
+
+              <div class="donate-crypto-warning">
+                <span data-i18n="donateCryptoEthWarn"><strong>AVISO DE SEGURIDAD:</strong> Envía únicamente Ethereum (ETH) a esta dirección (red Ethereum ERC-20). Enviar otros activos resultará en la pérdida definitiva de tus fondos.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="modal-outro" data-i18n="donateFooterNote">
+          💡 Muchas gracias por apoyar la investigación científica independiente y el desarrollo tecnológico latinoamericano.
+        </p>
       </div>
     </div>
   </div>
@@ -493,15 +682,18 @@
         <polyline points="17 8 12 3 7 8"></polyline>
         <line x1="12" y1="3" x2="12" y2="15"></line>
       </svg>
-      <h3>Suelta aquí tus archivos 3D</h3>
-      <p>Arrastra tu archivo <code>.glb</code>, <code>.stl</code> o el grupo <code>.obj + .mtl + texturas</code></p>
+      <h3 data-i18n="dropZoneTitle">Suelta aquí tus archivos 3D</h3>
+      <p data-i18n="dropZoneDesc">Arrastra tu archivo <code>.glb</code>, <code>.stl</code> o el grupo <code>.obj + .mtl + texturas</code></p>
     </div>
   </div>
 
   <!-- Notificaciones Toast -->
   <div id="toast-container" class="toast-container"></div>
 
+  <!-- Sistema Bilingüe y Modal de Donaciones -->
+  <script src="js/i18n.js?v=4.4"></script>
+
   <!-- Scripts principales como Módulos ES -->
-  <script type="module" src="js/app.js?v=4.3"></script>
+  <script type="module" src="js/app.js?v=4.4"></script>
 </body>
 </html>

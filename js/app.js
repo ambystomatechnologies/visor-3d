@@ -130,7 +130,21 @@ class App {
     document.querySelectorAll('.logo-group, .header-center-branding, .header-brand-logo, .company-author-logo').forEach((el) => {
       el.style.cursor = 'pointer';
       el.addEventListener('click', (e) => {
-        window.location.href = 'https://ambystomatechnologies.github.io/';
+        window.location.href = 'https://ambystomatechnologies.com/';
+      });
+    });
+
+    // Refrescar textos dinámicos cuando cambia el idioma SPA/ENG
+    window.addEventListener('ambystoma-lang-change', () => {
+      this.updateTurntableButtonUI(this.viewer.isTurntableActive());
+      if (this.lastModelName) {
+        this.dom.infoModelName.textContent = `${window.t ? window.t('infoModelPrefix') : 'Modelo:'} ${this.lastModelName}`;
+      }
+      if (this.lastPolyCount !== undefined) {
+        this.dom.infoPolyCount.textContent = `${window.t ? window.t('infoPolyPrefix') : 'Polígonos:'} ${this.lastPolyCount.toLocaleString()}`;
+      }
+      document.querySelectorAll('.sample-card-footer button span').forEach((sp) => {
+        sp.textContent = window.t ? window.t('btnExamineSample') : 'Examinar esta muestra';
       });
     });
 
@@ -174,7 +188,7 @@ class App {
     // 4. Captura de pantalla de alta resolución
     this.dom.btnScreenshot.addEventListener('click', () => {
       this.viewer.captureScreenshot();
-      this.showToast("Captura guardada en alta resolución.", "success");
+      this.showToast(window.t ? window.t('toastScreenshot') : "Captura guardada en alta resolución.", "success");
     });
 
     // 5. Pantalla completa
@@ -192,7 +206,7 @@ class App {
     this.dom.toggleSlicer.addEventListener('change', (e) => {
       const active = e.target.checked;
       this.slicer.setEnabled(active);
-      this.showToast(active ? "Herramienta de corte activada." : "Herramienta de corte desactivada.", "info");
+      this.showToast(active ? (window.t ? window.t('toastSlicerOn') : "Herramienta de corte activada.") : (window.t ? window.t('toastSlicerOff') : "Herramienta de corte desactivada."), "info");
     });
 
     // 8. Botones de planos anatómicos
@@ -248,7 +262,7 @@ class App {
     // 10. Invertir vista de corte
     this.dom.btnInvertSlice.addEventListener('click', () => {
       this.slicer.toggleInvert();
-      this.showToast("Vista de corte invertida.", "info");
+      this.showToast(window.t ? window.t('toastInvert') : "Vista de corte invertida.", "info");
     });
 
     // 10.b Acordeones Desplegables de Herramientas
@@ -322,7 +336,7 @@ class App {
         const newRot = this.viewer.resetModelRotation();
         this.syncModelRotationUI(newRot);
         this.slicer.onModelRotated();
-        this.showToast("Orientación de la pieza restablecida (0°).", "info");
+        this.showToast(window.t ? window.t('toastRotReset') : "Orientación de la pieza restablecida (0°).", "info");
       });
     }
 
@@ -357,17 +371,19 @@ class App {
         this.slicer.setEnabled(true);
       }
       const isScanning = this.slicer.toggleContinuousScan();
+      const pauseLabel = window.t ? window.t('btnPauseScan') : 'Pausar Escaneo';
+      const playLabel = window.t ? window.t('btnPlayScan') : 'Reproducir Escaneo Continuo';
       this.dom.btnPlayScan.innerHTML = isScanning ? `
         <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
           <rect x="6" y="4" width="4" height="16"></rect>
           <rect x="14" y="4" width="4" height="16"></rect>
         </svg>
-        <span>Pausar Escaneo</span>
+        <span data-i18n="btnPauseScan">${pauseLabel}</span>
       ` : `
         <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
           <polygon points="5 3 19 12 5 21 5 3"></polygon>
         </svg>
-        <span>Reproducir Escaneo Continuo</span>
+        <span data-i18n="btnPlayScan">${playLabel}</span>
       `;
     });
 
@@ -405,6 +421,8 @@ class App {
   }
 
   updateTurntableButtonUI(active) {
+    const stopLabel = window.t ? window.t('btnTurntableStop') : 'Detener Mesa Giratoria';
+    const startLabel = window.t ? window.t('btnTurntable') : 'Mesa Giratoria';
     if (active) {
       this.dom.btnTurntable.classList.add('active');
       this.dom.btnTurntable.innerHTML = `
@@ -412,7 +430,7 @@ class App {
           <rect x="6" y="4" width="4" height="16"></rect>
           <rect x="14" y="4" width="4" height="16"></rect>
         </svg>
-        <span>Detener Mesa Giratoria</span>
+        <span data-i18n="btnTurntableStop">${stopLabel}</span>
       `;
     } else {
       this.dom.btnTurntable.classList.remove('active');
@@ -420,7 +438,7 @@ class App {
         <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
           <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
         </svg>
-        <span>Mesa Giratoria</span>
+        <span data-i18n="btnTurntable">${startLabel}</span>
       `;
     }
   }
@@ -504,7 +522,7 @@ class App {
               <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2" fill="none">
                 <polygon points="5 3 19 12 5 21 5 3"></polygon>
               </svg>
-              <span>Examinar esta muestra</span>
+              <span>${window.t ? window.t('btnExamineSample') : 'Examinar esta muestra'}</span>
             </button>
           </div>
         </div>
@@ -590,9 +608,11 @@ class App {
     this.slicer.applyClippingToMaterials();
 
     // Actualizar UI
-    this.dom.infoModelName.textContent = `Modelo: ${name}`;
+    this.lastModelName = name;
+    this.dom.infoModelName.textContent = `${window.t ? window.t('infoModelPrefix') : 'Modelo:'} ${name}`;
     const stats = this.viewer.getModelStats();
-    this.dom.infoPolyCount.textContent = `Polígonos: ${stats.polygons.toLocaleString()}`;
+    this.lastPolyCount = stats.polygons;
+    this.dom.infoPolyCount.textContent = `${window.t ? window.t('infoPolyPrefix') : 'Polígonos:'} ${stats.polygons.toLocaleString()}`;
 
     // Resetear slider de corte al 50%
     this.dom.slicePosition.value = 50;
